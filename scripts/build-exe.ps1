@@ -1,6 +1,6 @@
 ﻿#Requires -Version 5.1
 param(
-    [ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version = '0.1.0',
+    [ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version = '0.2.1',
     [string]$Maven = 'mvn.cmd',
     [string]$Jdk = $env:JAVA_HOME
 )
