@@ -26,6 +26,10 @@ $ui = Join-Path $stage 'web'
 foreach ($item in 'index.html','package.json','package-lock.json','tsconfig.json','vite.config.ts','src') {
     Copy-Item -LiteralPath (Join-Path $web $item) -Destination $ui -Recurse
 }
+# 공개 정적 파일은 실행에 필요한 문서와 라이선스만 포함한다.
+[IO.Directory]::CreateDirectory("$ui\public\licenses") | Out-Null
+Copy-Item -LiteralPath "$web\public\vworld.html" -Destination "$ui\public"
+Copy-Item -LiteralPath "$web\public\licenses\jsts-EDL.txt" -Destination "$ui\public\licenses"
 Push-Location $ui
 try {
     $env:VITE_DEMO = 'false'

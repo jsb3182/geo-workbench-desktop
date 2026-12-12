@@ -22,6 +22,10 @@ try {
     if(!$ready){ throw '로컬 DB 상태 검사 실패' }
     $html=Invoke-WebRequest "$url/" -UseBasicParsing
     if(!$html.Content.Contains('id="app"')){ throw '웹 화면 누락' }
+    $map=Invoke-WebRequest "$url/vworld.html" -UseBasicParsing -TimeoutSec 5
+    if(!$map.Content.Contains('webglMapInit.js.do')){ throw '브이월드 3D 지도 문서 누락' }
+    $license=Invoke-WebRequest "$url/licenses/jsts-EDL.txt" -UseBasicParsing -TimeoutSec 5
+    if(!$license.Content.Contains('Eclipse Distribution License')){ throw '스냅 검수 라이선스 누락' }
     $xy=Invoke-RestMethod "$url/api/convert" -ContentType 'application/json' -Method Post -Body '{"from":4326,"to":5186,"points":[[127,38]]}'
     if([Math]::Abs($xy[0][0]-200000) -gt 0.01){ throw '좌표 변환 실패' }
     '실행 이미지의 웹 화면, SQLite와 좌표 변환 검사 통과'
