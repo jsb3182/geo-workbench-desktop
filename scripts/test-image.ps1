@@ -1,4 +1,4 @@
-﻿param([Parameter(Mandatory)][string]$Image)
+param([Parameter(Mandatory)][string]$Image)
 $ErrorActionPreference='Stop'
 $listener=[Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,0)
 $listener.Start()
@@ -24,6 +24,10 @@ try {
     if(!$html.Content.Contains('id="app"')){ throw '웹 화면 누락' }
     $map=Invoke-WebRequest "$url/vworld.html" -UseBasicParsing -TimeoutSec 5
     if(!$map.Content.Contains('webglMapInit.js.do')){ throw '브이월드 3D 지도 문서 누락' }
+    $guide=Invoke-WebRequest "$url/guides/spatial-analysis/index.html" -UseBasicParsing -TimeoutSec 5
+    if(!$guide.Content.Contains('GeoPackage')){ throw '검수 저장 안내 누락' }
+    $icon=Invoke-WebRequest "$url/favicon.svg" -UseBasicParsing -TimeoutSec 5
+    if($icon.Headers['Content-Type'] -notmatch 'image/svg\+xml'){ throw '탭 아이콘 누락' }
     $license=Invoke-WebRequest "$url/licenses/jsts-EDL.txt" -UseBasicParsing -TimeoutSec 5
     if(!$license.Content.Contains('Eclipse Distribution License')){ throw '스냅 검수 라이선스 누락' }
     $xy=Invoke-RestMethod "$url/api/convert" -ContentType 'application/json' -Method Post -Body '{"from":4326,"to":5186,"points":[[127,38]]}'

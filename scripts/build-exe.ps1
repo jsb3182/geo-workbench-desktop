@@ -1,6 +1,6 @@
-﻿#Requires -Version 5.1
+#Requires -Version 5.1
 param(
-    [ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version = '0.2.2',
+    [ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version = '0.3.0',
     [string]$Maven = 'mvn.cmd',
     [string]$Jdk = $env:JAVA_HOME
 )
@@ -23,11 +23,12 @@ Get-Command candle.exe, light.exe -ErrorAction Stop | Out-Null
 # 개발 중인 웹·백엔드 폴더와 분리하여 비밀 설정이나 기존 빌드가 섞이지 않게 한다.
 $ui = Join-Path $stage 'web'
 [IO.Directory]::CreateDirectory($ui) | Out-Null
-foreach ($item in 'index.html','package.json','package-lock.json','tsconfig.json','vite.config.ts','src') {
+foreach ($item in 'index.html','package.json','package-lock.json','tsconfig.json','vite.config.ts','src','guides') {
     Copy-Item -LiteralPath (Join-Path $web $item) -Destination $ui -Recurse
 }
 # 공개 정적 파일은 실행에 필요한 문서와 라이선스만 포함한다.
 [IO.Directory]::CreateDirectory("$ui\public\licenses") | Out-Null
+Copy-Item -LiteralPath "$web\public\favicon.svg" -Destination "$ui\public"
 Copy-Item -LiteralPath "$web\public\vworld.html" -Destination "$ui\public"
 Copy-Item -LiteralPath "$web\public\licenses\jsts-EDL.txt" -Destination "$ui\public\licenses"
 Push-Location $ui

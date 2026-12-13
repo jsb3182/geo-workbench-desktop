@@ -15,7 +15,11 @@
 허브 아래 web, backend, desktop 저장소가 나란히 있어야 한다. Node 24, Maven 3.9, JDK 17, [WiX 3.14.1](https://github.com/wixtoolset/wix3/releases/tag/wix3141rtm)의 candle.exe와 light.exe가 필요하다. 도구를 PATH에 넣거나 WiX 압축 파일을 build/tools/wix 아래에 푼다.
 
 ```powershell
-.\scripts\build-exe.ps1 -Version 0.2.2
+.\scripts\build-exe.ps1 -Version 0.3.0
 ```
 
 독립적인 임시 빌드 폴더에서 웹과 API를 통합하고 실행 이미지를 검사한다. 같은 버전의 기존 설치 파일은 덮어쓰지 않는다.
+
+## 0.3.0 빌드 확인
+
+빌드에 검수 가이드와 탭 아이콘을 포함한다. 실행 이미지 검사는 웹 화면, 공간분석 안내, 아이콘, 라이선스, 좌표 변환, 로컬 DB를 확인한다. 보정 기능을 검증할 때는 시험 DB를 쓰는 실행 이미지의 루프백 주소를 TEST_URL로 지정하고 웹 저장소에서 `npm test -- tests/snap-save.spec.ts`를 실행한다. 원본 파일과 사용자 계정의 작업 DB는 시험에 사용하지 않는다.
