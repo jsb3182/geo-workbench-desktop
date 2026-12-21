@@ -30,6 +30,8 @@ try {
     if($icon.Headers['Content-Type'] -notmatch 'image/svg\+xml'){ throw '탭 아이콘 누락' }
     $license=Invoke-WebRequest "$url/licenses/jsts-EDL.txt" -UseBasicParsing -TimeoutSec 5
     if(!$license.Content.Contains('Eclipse Distribution License')){ throw '스냅 검수 라이선스 누락' }
+    $modelNotice=Invoke-WebRequest "$url/licenses/chat-model.txt" -UseBasicParsing -TimeoutSec 5
+    if(!$modelNotice.Content.Contains('GGUF') -or !$modelNotice.Content.Contains('Qwen')){ throw '기기 모델 출처 문서 누락' }
     $xy=Invoke-RestMethod "$url/api/convert" -ContentType 'application/json' -Method Post -Body '{"from":4326,"to":5186,"points":[[127,38]]}'
     if([Math]::Abs($xy[0][0]-200000) -gt 0.01){ throw '좌표 변환 실패' }
     '실행 이미지의 웹 화면, SQLite와 좌표 변환 검사 통과'
